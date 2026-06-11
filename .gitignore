@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.turbo/
+.pnpm-store/
+*.log
+packages/server/data/
