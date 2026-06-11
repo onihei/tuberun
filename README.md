@@ -39,8 +39,11 @@ webのdevサーバは `/api` を localhost:10160 へプロキシする。server�
 ## デプロイ
 
 ```sh
-./deploy.sh   # build → susipero へ scp → pm2 restart tuberun
+./deploy.sh   # VITE_BASE_PATH=/tuberun/ でbuild → susipero へ scp → pm2 restart（初回はstart）
 ```
 
-初回はサーバ側で `pm2 start packages/server/dist/index.js --name tuberun` を実行しておくこと。
-ハイスコアは `packages/server/data/highscores.json` に保存される。
+公開URL: https://susipero.com/tuberun/
+
+- nginx が `/tuberun/` を `~/workspace/tuberun/packages/web/dist/` から配信し、`/tuberun/api/*` を `127.0.0.1:10160` へ rewrite プロキシする（/etc/nginx/nginx.conf、kaeru等と同じ方式）
+- サーバ側 `~/workspace/tuberun` は GitHub リポジトリの clone。`pnpm install` 済みであること（server の hono 等のランタイム依存に必要）
+- ハイスコアは `packages/server/data/highscores.json` に保存される
